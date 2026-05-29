@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+
+export AIRFLOW_HOME="${AIRFLOW_HOME:-$ROOT_DIR/local/airflow-home}"
+export AIRFLOW__CORE__DAGS_FOLDER="${AIRFLOW__CORE__DAGS_FOLDER:-$ROOT_DIR/dags}"
+export AIRFLOW__CORE__PLUGINS_FOLDER="${AIRFLOW__CORE__PLUGINS_FOLDER:-$ROOT_DIR/plugins}"
+export AIRFLOW__CORE__LOAD_EXAMPLES="${AIRFLOW__CORE__LOAD_EXAMPLES:-False}"
+export AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS="${AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS:-True}"
+export AIRFLOW__API__PORT="${AIRFLOW__API__PORT:-8030}"
+export AIRFLOW__API__BASE_URL="${AIRFLOW__API__BASE_URL:-http://localhost:$AIRFLOW__API__PORT}"
+export PATH="$ROOT_DIR/.venv/bin:$PATH"
+export PYTHONPATH="$ROOT_DIR/local/src:$ROOT_DIR/include${PYTHONPATH:+:$PYTHONPATH}"
+
+mkdir -p \
+  "$AIRFLOW_HOME" \
+  "$AIRFLOW__CORE__DAGS_FOLDER" \
+  "$AIRFLOW__CORE__PLUGINS_FOLDER" \
+  "$ROOT_DIR/include" \
+  "$ROOT_DIR/local/src"

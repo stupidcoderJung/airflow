@@ -8,6 +8,17 @@ secrets.py
 # Airflow sqlite databases
 airflow.db
 
+# Local fork runtime
+/airflow.log
+/airflow.pid
+/dags/__pycache__/
+/include/__pycache__/
+/local/airflow-home/
+/local/airflow.log
+/local/airflow.pid
+/local/src/**/__pycache__/
+/plugins/__pycache__/
+
 # Airflow temporary artifacts
 airflow-core/src/airflow/git_version
 # ERD diagrams (generated at doc build time)
